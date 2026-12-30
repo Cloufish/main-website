@@ -18,6 +18,8 @@ A project that is new in the README shows up here by itself, with its text and l
 
 The drawings in `art` are copies from the profile README's `scripts`. If you change them there, copy them over.
 
+The clownfish at the end of the page and in the browser tab follows the README by itself. The icon for phones, `static/apple-touch-icon.png`, is a copy of the avatar, and `static/favicon-96x96.png` is the fish for older browsers. Replace those two by hand when the avatar changes.
+
 ## See it on your computer
 
 You need [Deno](https://deno.com). In PowerShell:
