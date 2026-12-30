@@ -98,4 +98,4 @@ Don't detach a domain that is still `Validating`. Azure can take very long to le
 
 ## Credits
 
-Typefaces: IM Fell Great Primer, digitised by [Igino Marini](https://iginomarini.com/fell/), and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Huerta Tipográfica. Both are under the SIL Open Font License (`static/fonts`).
+Typefaces: IM Fell Great Primer, digitised by [Igino Marini](https://iginomarini.com/fell/), and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) and [Alegreya](https://github.com/huertatipografica/Alegreya) (only its digits) by Huerta Tipográfica. All are under the SIL Open Font License (`static/fonts`).
