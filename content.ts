@@ -159,13 +159,14 @@ export const phones: Record<string, Shot[]> = {
     },
     {
       file: "record-to-fit-library",
-      alt: "The exercise library, with muscle figures on every card.",
+      alt: "The exercise library, with a drawing of the exercise on every card.",
       text: "876 exercises, by muscle and equipment.",
     },
     {
       file: "record-to-fit-exercise-top",
-      alt: "The bench press page: muscle figures, muscles, equipment, a note and the set type.",
-      text: "Each one shows the muscles it works.",
+      alt:
+        "The bench press page: a moving drawing of the lift, the muscles it works, equipment, a note and the set type.",
+      text: "How it’s done, and the muscles it works.",
     },
     {
       file: "record-to-fit-routine-editor",
