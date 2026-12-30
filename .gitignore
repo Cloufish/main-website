@@ -1,0 +1,8 @@
+dist/
+
+# Terraform: state and settings can hold secrets
+infra/.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
+infra/backend.hcl

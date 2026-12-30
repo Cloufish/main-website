@@ -1,0 +1,7 @@
+# Copy to backend.hcl (ignored by Git) and fill in the storage account name.
+# It is the same account the blog uses; only the key differs.
+storage_account_name = ""
+container_name       = "tfstate"
+key                  = "main-website.tfstate"
+use_azuread_auth     = true
+use_cli              = true

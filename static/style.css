@@ -1,0 +1,213 @@
+@font-face { font-family: Fell; font-display: swap; src: url("/fonts/fell-roman.woff2") format("woff2"); }
+@font-face { font-family: Fell; font-style: italic; font-display: swap; src: url("/fonts/fell-italic.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-display: swap; src: url("/fonts/alegreya-sans-400.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya Sans"; font-weight: 500; font-display: swap; src: url("/fonts/alegreya-sans-500.woff2") format("woff2"); }
+
+/* The colours of the profile README */
+:root {
+  color-scheme: light dark;
+  --ink: #14323e;
+  --text: #3b535e;
+  --soft: #5f7782;
+  --rule: #cddade;
+  --body: #eef5f6;
+  --fin: #cfe0e4;
+  --page: #ffffff;
+  --koi: #e4572e;
+  --koi-deep: #b93f1a;
+  --edge: clamp(20px, 5vw, 72px);
+  --wide: 1300px;
+  --side: max(var(--edge), calc((100vw - var(--wide)) / 2));
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #dcebef;
+    --text: #a9bdc5;
+    --soft: #8499a2;
+    --rule: #2c3f48;
+    --body: #15262d;
+    --fin: #24404a;
+    --page: #0d1117;
+    --koi: #ff7d52;
+    --koi-deep: #ff9b78;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+body { background: var(--page); color: var(--text); font: 400 1.25rem/1.4 "Alegreya Sans", "Segoe UI", sans-serif; overflow-x: clip; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+ul, dl, dd { list-style: none; padding: 0; }
+h1, h2, h3 { color: var(--ink); font-family: Fell, "Iowan Old Style", Georgia, serif; font-weight: 400; }
+a { color: inherit; }
+:focus-visible { outline: 2.5px solid var(--koi); outline-offset: 4px; border-radius: 4px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* The drawings' own classes */
+.ink { fill: var(--ink); }
+.koi { fill: var(--koi); }
+.body { fill: var(--body); stroke: var(--ink); stroke-linejoin: round; }
+.fin { fill: var(--fin); stroke: var(--ink); stroke-linejoin: round; }
+.white { fill: var(--page); stroke: var(--ink); }
+.line, .hatch, .accent, .rule { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.hatch { opacity: 0.75; }
+.accent { stroke: var(--koi); }
+.rule { stroke: var(--rule); }
+.orange .body, .orange .fin { fill: var(--koi); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 5px 17px 7px; border: 1.5px solid var(--rule); border-radius: 99px; background: none; color: var(--koi-deep); font: italic 400 1.25rem/1.25 Fell, Georgia, serif; text-decoration: none; cursor: pointer; }
+.chip:hover { border-color: var(--koi); }
+.chip:disabled { opacity: 0.45; cursor: default; border-color: var(--rule); }
+
+/* Top */
+.skip { position: absolute; left: var(--edge); top: -90px; z-index: 2; padding: 8px 16px; background: var(--ink); color: var(--page); }
+.skip:focus { top: 10px; }
+.bar { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px clamp(18px, 2.6vw, 38px); padding: 26px var(--side) 0; font-weight: 500; }
+.bar a { padding-block: 4px; text-decoration: none; }
+.bar a:hover { color: var(--koi-deep); }
+.hero { --scene: min(51vw, 780px); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) var(--scene); padding: 0 calc(var(--side) - 3vw) 0 var(--side); }
+/* The ground runs across the whole window; it lies 34 units above the drawing's lower edge */
+.hero::after { content: ""; position: absolute; inset: auto 0 calc(var(--scene) * 34 / 420); border-top: 1.5px solid var(--rule); z-index: -1; }
+.hello { padding-top: clamp(36px, 7.5vw, 116px); }
+.hero h1 { margin-left: -0.03em; font-size: clamp(5rem, 10.4vw, 9.6rem); line-height: 0.92; white-space: nowrap; }
+.tagline { margin-top: 0.75em; color: var(--ink); font: italic 400 clamp(1.8rem, 3.1vw, 2.7rem)/1.16 Fell, Georgia, serif; }
+.intro { max-width: 23em; margin-top: 1.2em; font-size: clamp(1.25rem, 1.55vw, 1.4rem); }
+.scene { align-self: end; }
+.scene img { width: 100%; }
+
+/* Headings */
+section { padding: clamp(80px, 10vw, 150px) var(--side) 0; }
+.heading h2 { max-width: 17em; font-size: clamp(2.5rem, 5vw, 4.3rem); font-style: italic; line-height: 1.05; text-wrap: balance; }
+.heading p { max-width: 36em; margin-top: 0.7em; }
+h3 { font-size: clamp(2rem, 3.3vw, 2.9rem); line-height: 1.1; overflow-wrap: anywhere; }
+.about { display: flex; flex-wrap: wrap; gap: 2px 14px; color: var(--soft); font-weight: 500; }
+.stars { position: relative; font-variant-numeric: lining-nums; display: inline-flex; align-items: center; gap: 5px; color: var(--ink); }
+.star { width: 17px; }
+
+/* The homelab: one rack, opened up. What runs is on top, what it runs on is below. */
+.lab { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 8vw, 116px); }
+.heading + .lab { margin-top: clamp(40px, 5vw, 72px); }
+.entry { padding-bottom: 48px; }
+.entry .fish { width: clamp(150px, 17vw, 224px); margin: 0 0 18px -10px; }
+.entry p { max-width: 27em; margin-top: 10px; }
+.entry .chips { margin-top: 18px; }
+.drawing { position: relative; }
+.rack { height: 100%; padding: 14px; border: solid var(--ink); border-width: 3px 3px 0; border-radius: 5px 5px 0 0; background: var(--body); }
+.rack-bottom { height: auto; padding-top: 0; border-width: 0 3px 3px; border-radius: 0 0 5px 5px; }
+.unit { position: relative; display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 44px; align-items: center; gap: 14px; min-height: 58px; margin-bottom: 10px; padding: 9px 14px; border: 1.5px solid var(--ink); color: var(--text); line-height: 1.25; }
+.unit dt { color: var(--ink); font: 400 1.45rem/1.1 Fell, Georgia, serif; }
+.unit dd span { white-space: nowrap; }
+.leds { width: 40px; justify-self: end; }
+.led { animation: blink 4s steps(1) infinite; }
+.unit:nth-child(2n) .led { animation-delay: -1.3s; }
+.unit:nth-child(3n) .led { animation-delay: -2.9s; }
+.led:nth-child(2) { animation-duration: 5.3s; }
+.panel { grid-template-columns: 1fr 44px; min-height: 40px; }
+.ports { width: 150px; }
+/* The switch on top is wired to the machines below */
+.cable { position: absolute; left: -46px; top: 36px; z-index: 1; width: 82px; height: calc(100% + 1px); overflow: visible; }
+.cable path { vector-effect: non-scaling-stroke; }
+.rack-bottom .machines:first-child .unit:first-child::before { content: ""; position: absolute; left: -11px; top: calc(50% - 8px); width: 18px; height: 16px; border-radius: 3px; background: var(--koi); }
+.rack-bottom .machines:first-child .unit:first-child { padding-left: 20px; }
+.machines { display: flex; gap: 10px; }
+.machines .unit { flex: 1; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; min-height: 68px; color: var(--ink); font: 400 1.3rem/1.1 Fell, Georgia, serif; }
+.machines .leds { width: 34px; }
+.floor { display: block; min-height: 0; margin: 0; border-color: var(--ink); background: var(--ink); color: var(--page); font: 400 1.3rem/1.2 Fell, Georgia, serif; text-align: center; }
+.shine { width: 82%; margin: 6px auto 0; }
+.lab-small { margin-top: clamp(50px, 6vw, 90px); }
+.lab-small .entry { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: 0; }
+.lab-small .entry > * { grid-column: 2; }
+.lab-small .entry .fish { grid-area: 1 / 1 / 5 / 2; place-self: center end; margin: 0; }
+
+/* The apps */
+.app { padding-top: clamp(64px, 7.5vw, 112px); }
+.app header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 2.4vw, 34px); align-items: start; margin-bottom: clamp(28px, 3vw, 44px); }
+.app .logo { width: clamp(60px, 6.6vw, 88px); height: clamp(60px, 6.6vw, 88px); object-fit: contain; }
+.app header p { max-width: 32em; margin-top: 8px; }
+.app header .chips { margin-top: 18px; }
+.app header .about { flex-direction: column; align-items: flex-end; margin-top: 12px; }
+
+figcaption { margin-top: 12px; max-width: 30em; line-height: 1.3; text-wrap: pretty; }
+.open { display: block; cursor: zoom-in; }
+.pic { width: 100%; border: 1px solid var(--rule); border-radius: 8px; }
+.pic.bare { border: 0; border-radius: 0; }
+
+.phones { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(16px, 1.9vw, 28px); }
+.phones .pic { border-radius: 9% / 4.1%; }
+
+.row { display: flex; gap: clamp(16px, 1.9vw, 28px); margin-top: clamp(28px, 3vw, 44px); }
+.row figure { flex: 1 1 0; min-width: 0; }
+header + .row { margin-top: 0; }
+.player { position: relative; }
+.play { position: absolute; right: 14px; bottom: 14px; background: var(--page); }
+.play[hidden] { display: none; }
+
+/* Tools */
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 48px; margin-top: clamp(32px, 4vw, 52px); }
+.tools h3 { margin-bottom: 18px; font-size: 1.75rem; }
+.tools ul { display: grid; grid-template-rows: repeat(4, auto); grid-auto-flow: column; gap: 14px 36px; }
+.tools li { display: flex; align-items: center; gap: 12px; }
+.tool { flex: none; width: 27px; height: 27px; }
+
+/* End */
+footer { display: grid; justify-items: center; gap: 20px; padding: clamp(110px, 13vw, 190px) var(--edge) 84px; text-align: center; }
+footer .chips { justify-content: center; }
+.koi-fish { width: 78px; }
+.goodbye { color: var(--ink); font: italic 400 clamp(2rem, 4.2vw, 3.5rem)/1.15 Fell, Georgia, serif; }
+
+.viewer { width: 100%; height: 100%; max-width: none; max-height: none; padding: 20px; border: 0; background: var(--page); color: var(--text); }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; justify-items: center; }
+.viewer figure { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; min-height: 0; max-width: 100%; }
+.viewer img { max-height: 100%; max-width: min(100%, 1500px); border-radius: 8px; object-fit: contain; }
+.viewer figcaption { text-align: center; }
+
+.lost { display: grid; align-content: center; justify-items: start; gap: 18px; min-height: 100vh; padding: 40px var(--side); }
+.lost .fish { width: 220px; margin-left: -14px; }
+.lost h1 { font-size: clamp(2.5rem, 5vw, 4.3rem); font-style: italic; line-height: 1.05; }
+
+@keyframes blink { 0%, 62% { opacity: 1; } 64%, 70% { opacity: 0.2; } 72% { opacity: 1; } 86% { opacity: 0.2; } 90% { opacity: 1; } }
+
+@media (max-width: 960px) {
+  .phones { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .hero { --scene: min(100vw - 2 * var(--edge), 600px); display: block; padding-inline: var(--side); }
+  .scene { display: block; width: var(--scene); margin: 24px auto 0; }
+  .hero h1 { font-size: clamp(4.6rem, 25vw, 9rem); }
+  .lab { grid-template-columns: minmax(0, 1fr); }
+  .entry { padding-bottom: 28px; }
+  .rack-top { border-bottom-width: 3px; border-radius: 5px; }
+  .rack-bottom { padding-top: 14px; border-top-width: 3px; border-radius: 5px; }
+  .lab + .lab { margin-top: 64px; }
+  .cable, .rack-bottom .machines:first-child .unit:first-child::before { display: none; }
+  .lab-small .entry { display: block; }
+  .lab-small .entry .fish { margin: 0 0 18px -6px; }
+  .row { flex-direction: column; }
+}
+@media (max-width: 620px) {
+  .bar { justify-content: flex-start; padding-top: 18px; }
+  .app header { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+  .app header > div { display: contents; }
+  .app header h3 { grid-column: 2; }
+  .app header p { grid-column: 1 / -1; margin-top: 0; }
+  .app header .about { flex-direction: row; order: 1; }
+  .app header .chips { order: 2; margin-top: 0; }
+  .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A picture left alone in the last row gets its text beside it */
+  .phones figure:last-child:nth-child(odd) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+  .unit { grid-template-columns: minmax(0, 1fr) 40px; gap: 2px 10px; padding: 9px 11px; }
+  .unit dd { grid-column: 1; }
+  .unit .leds { grid-column: 2; grid-row: 1; }
+  .machines { gap: 8px; }
+  .machines .unit { grid-template-columns: 1fr; justify-items: start; font-size: 1.15rem; }
+  .machines .leds { grid-column: 1; grid-row: 2; justify-self: start; }
+  .tools { flex-direction: column; }
+  .tools ul { grid-template: none / 1fr 1fr; grid-auto-flow: row; }
+  .rack-bottom .machines:first-child .unit:first-child { padding-left: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .led { animation: none; }
+}

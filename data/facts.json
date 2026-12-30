@@ -1,0 +1,39 @@
+{
+  "Cloufish/k8s-home-ops": {
+    "stars": 1,
+    "release": null
+  },
+  "Cloufish/infrastructure-repo": {
+    "stars": 1,
+    "release": null
+  },
+  "Cloufish/ansible-k8s-the-hard-way": {
+    "stars": 1,
+    "release": null
+  },
+  "Cloufish/vocabsieve-mobile": {
+    "stars": 1,
+    "release": {
+      "tag": "v0.18.0",
+      "url": "https://github.com/Cloufish/vocabsieve-mobile/releases/tag/v0.18.0"
+    }
+  },
+  "Cloufish/wordwise": {
+    "stars": 1,
+    "release": {
+      "tag": "v0.10.1",
+      "url": "https://github.com/Cloufish/wordwise/releases/tag/v0.10.1"
+    }
+  },
+  "Cloufish/record-to-fit": {
+    "stars": 1,
+    "release": {
+      "tag": "v1.0.0",
+      "url": "https://github.com/Cloufish/record-to-fit/releases/tag/v1.0.0"
+    }
+  },
+  "Cloufish/sottovoce": {
+    "stars": 1,
+    "release": null
+  }
+}
