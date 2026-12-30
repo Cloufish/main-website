@@ -57,6 +57,13 @@ Deno.test("links inside the site lead somewhere", async () => {
   }
 });
 
+Deno.test("every font in the stylesheet exists", async () => {
+  const css = await Deno.readTextFile(new URL("./static/style.css", import.meta.url));
+  const fonts = await files("./static/fonts/");
+  const used = [...css.matchAll(/url\("\/fonts\/([^"]+)"\)/g)].map(([, name]) => name);
+  assertEquals(used.sort(), fonts.filter((name) => name.endsWith(".woff2")).sort());
+});
+
 Deno.test("no ID is used twice", () => {
   const ids = [...html.matchAll(/ id="([^"]*)"/g)].map(([, id]) => id);
   assertEquals(ids.length, new Set(ids).size);
