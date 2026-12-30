@@ -34,5 +34,5 @@
       { "name": "Code", "items": ["Python", "Kotlin", "Dart", "Bash"] }
     ]
   },
-  "goodbye": { "text": "Bis bald. À bientôt. Do zobaczenia.", "alt": "See you soon, in German, French and Polish." }
+  "goodbye": { "fish": "avatar-fish.svg", "text": "Bis bald. À bientôt. Do zobaczenia.", "alt": "The orange clownfish from my avatar says: see you soon, in German, French and Polish." }
 }

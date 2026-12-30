@@ -18,6 +18,8 @@ A project that is new in the README shows up here by itself, with its text and l
 
 The drawings in `art` are copies from the profile README's `scripts`. If you change them there, copy them over.
 
+The clownfish at the end of the page and in the browser tab follows the README by itself. The icon for phones, `static/apple-touch-icon.png`, is a copy of the avatar, and `static/favicon-96x96.png` is the fish for older browsers. Replace those two by hand when the avatar changes.
+
 ## See it on your computer
 
 You need [Deno](https://deno.com). In PowerShell:
@@ -98,6 +100,6 @@ Don't detach a domain that is still `Validating`. Azure can take very long to le
 
 ## Credits
 
-Typefaces: IM Fell Great Primer, digitised by [Igino Marini](https://iginomarini.com/fell/), and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) by Huerta Tipográfica. Both are under the SIL Open Font License (`static/fonts`).
+Typefaces: IM Fell Great Primer, digitised by [Igino Marini](https://iginomarini.com/fell/), and [Alegreya Sans](https://github.com/huertatipografica/Alegreya-Sans) and [Alegreya](https://github.com/huertatipografica/Alegreya) (only its digits) by Huerta Tipográfica. All are under the SIL Open Font License (`static/fonts`).
 
 The exercise drawings in the Record to Fit pictures come from [Everkinetic](https://github.com/everkinetic/data) and [Workout Guide](https://github.com/bryllim/workout-guide) by Bryl Lim, both under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and [changed for the app](https://github.com/Cloufish/record-to-fit/blob/main/assets/exercises/drawings/LICENSE.md).

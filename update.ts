@@ -27,7 +27,8 @@ export interface Profile {
   homelab: Group;
   apps: Group;
   tools: { title: string; text: string; groups: { name: string; items: string[] }[] };
-  goodbye: { text: string; alt: string };
+  /** The fish is the one from the avatar, a file name in the README's data folder. */
+  goodbye: { fish: string; text: string; alt: string };
 }
 export type Facts = Record<string, { stars: number; release: { tag: string; url: string } | null }>;
 
@@ -54,6 +55,8 @@ export function check(profile: Profile): Entry[] {
     if (logo !== undefined && !/^[\w-]+\.svg$/.test(logo)) throw new Error(`config.json: odd logo name "${logo}"`);
     if (!Array.isArray(made) || !text) throw new Error(`config.json: ${repo} needs "made" and "text"`);
   }
+  const fish = profile.goodbye?.fish;
+  if (!/^[\w-]+\.svg$/.test(fish ?? "")) throw new Error(`config.json: odd goodbye.fish "${fish}"`);
   return entries;
 }
 
@@ -72,12 +75,14 @@ if (import.meta.main) {
   const token = Deno.env.get("GITHUB_TOKEN");
   const headers: HeadersInit = token ? { authorization: `Bearer ${token}` } : {};
   const [config, logos] = await Promise.all([profileFile("config.json"), profileFile("logos.json")]);
-  const entries = check(JSON.parse(config));
+  const profile: Profile = JSON.parse(config);
+  const entries = check(profile);
   const facts: Facts = Object.fromEntries(
     await Promise.all(entries.map(async ({ repo }) => [repo, await factsOf(repo, headers)] as const)),
   );
   const names = entries.flatMap((entry) => entry.logo ?? []);
   const drawings = await Promise.all(names.map((name) => profileFile(`app-logos/${name}`)));
+  const avatar = await profileFile(profile.goodbye.fish);
   JSON.parse(logos);
 
   // Everything arrived, so now it can replace the old copy.
@@ -85,6 +90,7 @@ if (import.meta.main) {
   await Promise.all([
     Deno.writeTextFile(new URL("profile.json", DATA), config),
     Deno.writeTextFile(new URL("logos.json", DATA), logos),
+    Deno.writeTextFile(new URL("avatar-fish.svg", DATA), avatar),
     Deno.writeTextFile(new URL("facts.json", DATA), JSON.stringify(facts, null, 2) + "\n"),
     ...names.map((name, i) => Deno.writeTextFile(new URL(`app-logos/${name}`, DATA), drawings[i])),
   ]);
