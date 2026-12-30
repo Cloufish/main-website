@@ -1,6 +1,6 @@
 // Builds the site into dist/ from data/, content.ts, art/ and static/. Usage: deno task build
 
-import { little, PORTRAITS } from "./art/fish.mjs";
+import { PORTRAITS } from "./art/fish.mjs";
 import { sceneSvg } from "./art/scene.mjs";
 import { cluster, ground, machines, phones, type Shot, walls } from "./content.ts";
 import { check, type Entry, type Facts, type Profile } from "./update.ts";
@@ -216,8 +216,6 @@ const head = (title: string, extra = "") =>
   <link rel="stylesheet" href="/style.css">${extra}
 </head>`;
 
-const SMALL_FISH = inline("26 12 43 23", `<g class="orange">${little()}</g>`, "koi-fish");
-
 export function render(data: Data): string {
   const { profile } = data;
   const description = `${profile.tagline.join(" ")} ${profile.intro}`;
@@ -281,7 +279,7 @@ export function render(data: Data): string {
   </main>
 
   <footer>
-    ${SMALL_FISH}
+    <img class="avatar" src="/avatar-fish.svg" alt="" width="99" height="62">
     <p class="goodbye">${escape(profile.goodbye.text)}</p>
     <p class="chips">${links.map(({ url, label }) => chip(url, label)).join("")}</p>
   </footer>
@@ -308,8 +306,16 @@ export const notFound = () =>
 </html>
 `;
 
-export const favicon = () =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 2.5 42.4 42.4"><style>.body,.fin{fill:#e4572e}.line,.body,.fin,.white{stroke:#14323e;stroke-linejoin:round;stroke-linecap:round}.line,.hatch{fill:none}.hatch{stroke:#14323e;opacity:.6}.white{fill:#fff}.ink{fill:#14323e}@media (prefers-color-scheme:dark){.line,.body,.fin,.white,.hatch{stroke:#dcebef}.body,.fin{fill:#ff7d52}.white{fill:#0d1117}.ink{fill:#dcebef}}</style>${little()}</svg>\n`;
+/** The fish from the avatar with a square around it, for the browser tab. */
+export function favicon(fish: string): string {
+  const [x, y, w, h] = fish.match(/viewBox="([^"]+)"/)?.[1].split(/[ ,]+/).map(Number) ?? [];
+  if (!(w > 0 && h > 0)) throw new Error("avatar-fish.svg has no viewBox");
+  const side = Math.max(w, h) * 1.02;
+  return fish.replace(
+    /viewBox="[^"]+"/,
+    `viewBox="${[x + (w - side) / 2, y + (h - side) / 2, side, side].map((n) => +n.toFixed(2)).join(" ")}"`,
+  );
+}
 
 export async function load(): Promise<Data> {
   const json = async (name: string) => JSON.parse(await Deno.readTextFile(here(`./data/${name}.json`)));
@@ -334,13 +340,15 @@ async function copy(from: URL, to: URL) {
 
 if (import.meta.main) {
   const data = await load();
+  const avatar = await Deno.readTextFile(here("./data/avatar-fish.svg"));
   const files: Record<string, string> = {
     "index.html": render(data),
     "404.html": notFound(),
     "pictures.css": pictureCss(data),
     "scene-light.svg": sceneSvg("light"),
     "scene-dark.svg": sceneSvg("dark"),
-    "favicon.svg": favicon(),
+    "avatar-fish.svg": avatar,
+    "favicon.svg": favicon(avatar),
   };
   await Deno.remove(DIST, { recursive: true }).catch((error) => {
     if (!(error instanceof Deno.errors.NotFound)) throw error;

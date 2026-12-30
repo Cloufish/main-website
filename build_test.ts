@@ -1,5 +1,5 @@
 import { assert, assertEquals, assertStringIncludes, assertThrows } from "@std/assert";
-import { escape, load, notFound, pictureCss, render, webpSize } from "./build.ts";
+import { escape, favicon, load, notFound, pictureCss, render, webpSize } from "./build.ts";
 import { phones, walls } from "./content.ts";
 import { check, type Profile } from "./update.ts";
 
@@ -41,7 +41,15 @@ Deno.test("every picture has a description and a line of text", () => {
 });
 
 Deno.test("links inside the site lead somewhere", async () => {
-  const built = ["style.css", "main.js", "pictures.css", "scene-light.svg", "scene-dark.svg", "favicon.svg"];
+  const built = [
+    "style.css",
+    "main.js",
+    "pictures.css",
+    "scene-light.svg",
+    "scene-dark.svg",
+    "avatar-fish.svg",
+    "favicon.svg",
+  ];
   const known = new Set([
     "/",
     ...[...built, ...await files("./static/")].map((name) => `/${name}`),
@@ -100,6 +108,16 @@ Deno.test("stops when the README's settings are empty or odd", () => {
   assertThrows(change((p) => p.apps.projects = []), Error, "empty");
   assertThrows(change((p) => p.homelab.projects[0].repo = "nonsense"), Error, "not a repository");
   assertThrows(change((p) => p.apps.projects[0].logo = "../../secret.svg"), Error, "odd logo");
+  assertThrows(change((p) => p.goodbye.fish = "../secret.svg"), Error, "odd goodbye.fish");
+});
+
+Deno.test("the tab icon is the avatar's fish in the middle of a square", async () => {
+  const fish = await Deno.readTextFile(new URL("./data/avatar-fish.svg", import.meta.url));
+  const [x, y, w, h] = favicon(fish).match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
+  const [x0, y0, w0, h0] = fish.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
+  assertEquals(w, h);
+  assert(w >= w0 && h >= h0);
+  assert(Math.abs(x + w / 2 - (x0 + w0 / 2)) < 0.01 && Math.abs(y + h / 2 - (y0 + h0 / 2)) < 0.01);
 });
 
 Deno.test("reads the size of a WebP picture", async () => {

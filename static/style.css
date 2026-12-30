@@ -157,7 +157,7 @@ header + .row { margin-top: 0; }
 /* End */
 footer { display: grid; justify-items: center; gap: 20px; padding: clamp(110px, 13vw, 190px) var(--edge) 84px; text-align: center; }
 footer .chips { justify-content: center; }
-.koi-fish { width: 78px; }
+.avatar { width: 116px; }
 .goodbye { color: var(--ink); font: italic 400 clamp(2rem, 4.2vw, 3.5rem)/1.15 Fell, Georgia, serif; }
 
 .viewer { width: 100%; height: 100%; max-width: none; max-height: none; padding: 20px; border: 0; background: var(--page); color: var(--text); }
