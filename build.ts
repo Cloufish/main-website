@@ -5,7 +5,7 @@ import { sceneSvg } from "./art/scene.mjs";
 import { cluster, ground, machines, phones, type Shot, walls } from "./content.ts";
 import { check, type Entry, type Facts, type Profile } from "./update.ts";
 
-const URL_OF_SITE = "https://cloufish.xyz/";
+const URL_OF_SITE = "https://www.cloufish.xyz/";
 const here = (path: string) => new URL(path, import.meta.url);
 const DIST = here("./dist/");
 

@@ -1,4 +1,4 @@
-# cloufish.xyz
+# www.cloufish.xyz
 
 My website. It shows the projects in [my profile README](https://github.com/Cloufish/Cloufish), in the same order and with the same words, plus more pictures of them.
 
@@ -50,52 +50,51 @@ Check that `key` says `main-website.tfstate`. With the blog's key, Terraform wou
 ```powershell
 cd infra
 terraform init "-backend-config=backend.hcl"
-terraform plan
-terraform apply
+terraform apply "-target=azurerm_static_web_app.website"
 ```
 
-`plan` should say `3 to add, 0 to change, 0 to destroy`. If it wants to change or destroy anything, stop.
+It should say `2 to add, 0 to change, 0 to destroy`. If it wants to change or destroy anything, stop. The domain comes in step 3.
 
 ### 2. Give GitHub the deployment token
 
-In **Git Bash**, from the root of this repo:
+Still in PowerShell, in the `infra` folder:
 
-```bash
-terraform -chdir=infra output -raw deployment_token | gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN -R Cloufish/main-website
+```powershell
+gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN -R Cloufish/main-website --body (terraform output -raw deployment_token)
 ```
+
+Don't send the token through a `|` in PowerShell: that can add hidden characters. And check for a Terraform error above the green tick, because `gh` also saves an empty token without complaining.
 
 Run the **Site** workflow, then check the site at the address from `terraform output -raw default_host_name`.
 
-### 3. Prove the domain is yours
+### 3. Connect the domain
 
-`cloufish.xyz` keeps sending people to the blog during this step.
+The site lives at `www.cloufish.xyz`, and `cloufish.xyz` sends people there.
 
-1. Run `terraform output -raw domain_validation_token`.
-2. In Cloudflare, add a `TXT` record with the name `@` and that value.
-3. Wait until this shows `Ready`:
-
-   ```powershell
-   az staticwebapp hostname list -n swa-main-website -g rg-main-website -o table
-   ```
-
-### 4. Switch the domain over
-
-In Cloudflare:
-
-1. **DNS:** replace the `A`, `AAAA` or `CNAME` record named `@` with this one. Note down the old one first, and leave every other record alone.
+1. In Cloudflare, under **DNS**, change the record named `www` to this, or add it. Leave all the others alone.
 
    | Field | Value |
    |---|---|
    | Type | `CNAME` |
-   | Name | `@` |
+   | Name | `www` |
    | Target | the value of `terraform output -raw default_host_name` |
    | Proxy status | **DNS only** |
 
-2. **Redirect rule:** it now sends both `cloufish.xyz` and `www.cloufish.xyz` to the blog. Take `cloufish.xyz` out, and send `www.cloufish.xyz` to `https://cloufish.xyz`.
+2. Under **Rules ▸ Redirect Rules**, remove `www.cloufish.xyz` from every rule, and send the bare domain to `www`:
 
-Check it in a private window: browsers remember the old redirect to the blog.
+   | Field | Value |
+   |---|---|
+   | Request URL (wildcard pattern) | `http*://cloufish.xyz/*` |
+   | Target URL | `https://www.cloufish.xyz/${2}` |
+   | Status code | `301` |
+   | Preserve query string | on |
 
-To go back, restore the old `@` record and the old rule.
+   The rule only works while the record named `@` is **Proxied**. Never use a wildcard for the hostname: it would also catch every other service on the domain.
+
+3. Run `terraform plan` (`1 to add`), then `terraform apply`. It waits until Azure has checked the record.
+4. Open <https://www.cloufish.xyz> in a private window, because browsers remember old redirects. The certificate can take a few minutes.
+
+Don't detach a domain that is still `Validating`. Azure can take very long to let go of it. That is why the site isn't at the bare `cloufish.xyz`: it got stuck on the blog's site that way.
 
 ## Credits
 

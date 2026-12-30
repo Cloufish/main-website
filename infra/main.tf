@@ -19,10 +19,9 @@ resource "azurerm_static_web_app" "website" {
   }
 }
 
-# The root of a domain can only be validated with a TXT record. Terraform does
-# not wait for that, so this works before the record exists.
-resource "azurerm_static_web_app_custom_domain" "root" {
+# Azure checks the DNS record while Terraform runs, so the record has to exist first.
+resource "azurerm_static_web_app_custom_domain" "www" {
   static_web_app_id = azurerm_static_web_app.website.id
   domain_name       = var.domain
-  validation_type   = "dns-txt-token"
+  validation_type   = "cname-delegation"
 }

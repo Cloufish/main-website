@@ -7,5 +7,5 @@ variable "location" {
 variable "domain" {
   description = "Address of the site."
   type        = string
-  default     = "cloufish.xyz"
+  default     = "www.cloufish.xyz"
 }
