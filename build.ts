@@ -2,7 +2,7 @@
 
 import { PORTRAITS } from "./art/fish.mjs";
 import { sceneSvg } from "./art/scene.mjs";
-import { cluster, ground, machines, phones, type Shot, walls } from "./content.ts";
+import { cluster, ground, machines, nas, phones, type Shot, swarm, walls } from "./content.ts";
 import { check, type Entry, type Facts, type Profile } from "./update.ts";
 
 const URL_OF_SITE = "https://www.cloufish.xyz/";
@@ -61,13 +61,16 @@ function emblem(entry: Entry): string {
 }
 
 const actions = (entry: Entry, { facts }: Data) => {
+  if (entry.private) return "";
   const release = facts[entry.repo]?.release;
   return `<p class="chips">${chip(`https://github.com/${entry.repo}`, "View on GitHub")}${
     release ? chip(release.url, `Download ${release.tag.replace(/^v?(?=\d)/, "ver")}`) : ""
   }</p>`;
 };
 const about = (entry: Entry, { facts }: Data) =>
-  `<p class="about">${stars(facts[entry.repo]?.stars ?? 0)}<span>${escape(madeOf(entry.made))}</span></p>`;
+  `<p class="about">${entry.private ? "<span>Private repository</span>" : stars(facts[entry.repo]?.stars ?? 0)}<span>${
+    escape(madeOf(entry.made))
+  }</span></p>`;
 
 // ---------- pictures ----------
 const sizeOf = (shot: Shot, { sizes }: Data) => {
@@ -129,18 +132,27 @@ const PORTS = inline(
   "ports",
 );
 
+const panel = `<div class="unit panel">${PORTS}${leds(0)}</div>`;
+const shelves = (rows: [string, string[]][]) =>
+  `<dl>${
+    rows.map(([part, names], i) =>
+      `<div class="unit"><dt>${escape(part)}</dt><dd>${
+        names.map((name) => `<span>${escape(name)}</span>`).join(", ")
+      }</dd>${leds(i + 1)}</div>`
+    ).join("")
+  }</dl>`;
+const SHINE = inline(
+  "0 0 300 26",
+  '<path class="rule" stroke-width="1.5" d="M0 3H300M22 11H278M52 18H248M96 25H204"/>',
+  "shine",
+);
+
 const inRack = {
   "k8s-home-ops": () =>
     `<svg class="cable" viewBox="0 0 82 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="accent" stroke-width="4.5" d="M82 0C50 0 4 3 4 24C4 48 30 58 30 78C30 92 44 100 56 100"/></svg>
       <div class="rack rack-top">
-        <div class="unit panel">${PORTS}${leds(0)}</div>
-        <dl>${
-      cluster.map(([part, names], i) =>
-        `<div class="unit"><dt>${escape(part)}</dt><dd>${
-          names.map((name) => `<span>${escape(name)}</span>`).join(", ")
-        }</dd>${leds(i + 1)}</div>`
-      ).join("")
-    }</dl>
+        ${panel}
+        ${shelves(cluster)}
       </div>`,
   "infrastructure-repo": () =>
     `<div class="rack rack-bottom">
@@ -153,13 +165,14 @@ const inRack = {
     }
         <p class="unit floor">${escape(ground)}</p>
       </div>
-      ${
-      inline(
-        "0 0 300 26",
-        '<path class="rule" stroke-width="1.5" d="M0 3H300M22 11H278M52 18H248M96 25H204"/>',
-        "shine",
-      )
-    }`,
+      ${SHINE}`,
+  "docker-nas-home-ops": () =>
+    `<div class="rack rack-whole">
+        ${panel}
+        ${shelves(swarm)}
+        <p class="unit floor">${escape(nas)}</p>
+      </div>
+      ${SHINE}`,
 } as Record<string, () => string>;
 
 function homelab(entry: Entry, data: Data): string {

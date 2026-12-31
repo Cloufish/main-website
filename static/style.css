@@ -99,6 +99,9 @@ h3 { font-size: clamp(2rem, 3.3vw, 2.9rem); line-height: 1.1; overflow-wrap: any
 .drawing { position: relative; }
 .rack { height: 100%; padding: 14px; border: solid var(--ink); border-width: 3px 3px 0; border-radius: 5px 5px 0 0; background: var(--body); }
 .rack-bottom { height: auto; padding-top: 0; border-width: 0 3px 3px; border-radius: 0 0 5px 5px; }
+/* The NAS stands beside the cluster, in a rack of its own */
+.rack-whole { height: auto; border-width: 3px; border-radius: 5px; }
+.lab:has(.rack-whole) { margin-top: clamp(50px, 6vw, 90px); }
 .unit { position: relative; display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 44px; align-items: center; gap: 14px; min-height: 58px; margin-bottom: 10px; padding: 9px 14px; border: 1.5px solid var(--ink); color: var(--text); line-height: 1.25; }
 .unit dt { color: var(--ink); font: 400 1.45rem/1.1 Fell, Georgia, serif; }
 .unit dd span { white-space: nowrap; }

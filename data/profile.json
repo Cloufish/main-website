@@ -8,10 +8,11 @@
   "links": [{ "url": "https://linkedin.com/in/cloufish", "label": "LinkedIn" }],
   "homelab": {
     "title": "The homelab",
-    "text": "A Kubernetes cluster that I build and manage from Git.",
+    "text": "A Kubernetes cluster and a Docker Swarm that I build and manage from Git.",
     "projects": [
       { "repo": "Cloufish/k8s-home-ops", "fish": "helm", "made": ["Kubernetes", "Flux, Helm"], "text": "Everything running on my cluster, deployed with Flux: storage, databases, monitoring and SOPS-encrypted secrets." },
       { "repo": "Cloufish/infrastructure-repo", "fish": "hardhat", "made": ["Terraform", "Ansible"], "text": "The layer underneath. Terraform describes the Proxmox VMs, and Ansible turns them into a cluster with three control planes behind HAProxy." },
+      { "repo": "Cloufish/docker-nas-home-ops", "private": true, "tags": ["private"], "fish": "crates", "made": ["Docker Swarm", "Ansible"], "text": "The apps on my NAS: home automation, films, audiobooks, photos and recipes. Ansible deploys each one as a Swarm stack when Git changes." },
       { "repo": "Cloufish/ansible-k8s-the-hard-way", "fish": "bones", "made": ["Ansible"], "text": "Kubernetes The Hard Way, written as Ansible playbooks." }
     ]
   },

@@ -34,6 +34,7 @@ function draw({ from = 8, to = 70, half = 13, front = 0.7, neck = 2.6, tail = 'f
   const dorsal = {
     sail: `M${top(0.28)}Q${top(0.36, 7)} ${top(0.52, 8)}Q${top(0.52, 3)} ${top(0.66)}`,
     low: `M${top(0.46)}Q${top(0.54, 5)} ${top(0.66, 4)}L${top(0.68)}`,
+    none: '',
   }[fin];
   const under = `M${low(0.56)}Q${low(0.62, 5)} ${low(0.74, 5)}L${low(0.75)}`;
 
@@ -81,6 +82,15 @@ export const PORTRAITS = {
   /** On a building site. */
   hardhat: () => swimmer({ from: 8, to: 70, half: 14, front: 0.62, tail: 'fan', fin: 'low', marks: 'band' }, 8, 14) +
     '<path class="koi" d="M17 26.4C17 11 41 8.4 44.6 21.6L47.6 21.4Q49 23 47 24L17.6 29.6Q13 30 14 27.2Z"/><path class="line" stroke-width="1.3" d="M29.6 12.6l1.4 8.6"/>',
+  /** Carries its containers on its back, like Docker's whale. */
+  crates: () => {
+    let boxes = '', ribs = '';
+    for (const [x, y] of [[25, 24], [38, 24], [51, 24], [31.5, 14.5], [44.5, 14.5]]) {
+      boxes += `<path class="body" stroke-width="1.5" d="M${x} ${y}h13v9.5h-13z"/>`;
+      ribs += `M${x + 3.8} ${y + 2.4}v4.7M${x + 6.5} ${y + 2.4}v4.7M${x + 9.2} ${y + 2.4}v4.7`;
+    }
+    return boxes + line(ribs, 1.4, 'accent') + swimmer({ from: 6, to: 76, half: 13.5, front: 0.6, tail: 'fork', fin: 'none', marks: 'line' }, 6, 21);
+  },
   /** What the hard way leaves of you. */
   bones: () => {
     let ribs = '';
