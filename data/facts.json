@@ -7,6 +7,10 @@
     "stars": 1,
     "release": null
   },
+  "Cloufish/docker-nas-home-ops": {
+    "stars": 0,
+    "release": null
+  },
   "Cloufish/ansible-k8s-the-hard-way": {
     "stars": 1,
     "release": null
@@ -28,8 +32,8 @@
   "Cloufish/record-to-fit": {
     "stars": 1,
     "release": {
-      "tag": "v1.1.0",
-      "url": "https://github.com/Cloufish/record-to-fit/releases/tag/v1.1.0"
+      "tag": "v1.1.1",
+      "url": "https://github.com/Cloufish/record-to-fit/releases/tag/v1.1.1"
     }
   },
   "Cloufish/sottovoce": {
