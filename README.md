@@ -9,12 +9,12 @@ My website. It shows the projects in [my profile README](https://github.com/Clou
 | The projects, their descriptions, the introduction and the tools | `data/config.json` in [Cloufish/Cloufish](https://github.com/Cloufish/Cloufish). The site follows every morning, or right away with **Actions ▸ Site ▸ Run workflow** |
 | Which pictures an app has, and the lines under them | `content.ts` |
 | The pictures | `static/images`, as WebP |
-| What the server rack lists | `content.ts` |
+| What the server racks list | `content.ts` |
 | Colours and layout | `static/style.css` |
 
 GitHub pauses the morning run after 60 days without a commit. Its **Actions** page then has a button to turn it back on.
 
-A project that is new in the README shows up here by itself, with its text and logo. To give it pictures, add them to `phones` (phone screens, in rows of five) or `walls` (everything else) in `content.ts`.
+A project that is new in the README shows up here by itself, with its text and logo. If its repository is private, set `"private": true` there: it then gets no link and no stars. To give it pictures, add them to `phones` (phone screens, in rows of five) or `walls` (everything else) in `content.ts`.
 
 The drawings in `art` are copies from the profile README's `scripts`. If you change them there, copy them over.
 

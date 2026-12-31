@@ -26,6 +26,18 @@ export const cluster: [string, string[]][] = [
   ["Backups", ["AWS S3", "TrueNAS"]],
 ];
 
+/** The second rack, from docker-nas-home-ops. */
+export const swarm: [string, string[]][] = [
+  ["Deploys", ["Ansible", "n8n", "Renovate"]],
+  ["Traffic", ["Traefik", "Cloudflare Tunnel"]],
+  ["Home", ["Home Assistant", "Music Assistant"]],
+  ["Media", ["Jellyfin", "Audiobookshelf", "PodFetch", "PhotoPrism"]],
+  ["Everyday", ["Tandoor", "Syncthing"]],
+  ["Monitoring", ["Alloy", "cAdvisor", "node-exporter"]],
+  ["Backups", ["Duplicati"]],
+];
+export const nas = "NAS";
+
 /** The machines underneath, from infrastructure-repo. */
 export const machines: [string, number][] = [["HAProxy", 2], ["Control plane", 3], ["Worker", 3]];
 export const ground = "Proxmox";

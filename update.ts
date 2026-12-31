@@ -8,6 +8,8 @@ const DATA = new URL("./data/", import.meta.url);
 
 export interface Entry {
   repo: string;
+  /** Nobody else can open it, so it gets no link and no stars. */
+  private?: boolean;
   fish?: string;
   logo?: string;
   made: string[];
@@ -78,7 +80,9 @@ if (import.meta.main) {
   const profile: Profile = JSON.parse(config);
   const entries = check(profile);
   const facts: Facts = Object.fromEntries(
-    await Promise.all(entries.map(async ({ repo }) => [repo, await factsOf(repo, headers)] as const)),
+    await Promise.all(
+      entries.filter((entry) => !entry.private).map(async ({ repo }) => [repo, await factsOf(repo, headers)] as const),
+    ),
   );
   const names = entries.flatMap((entry) => entry.logo ?? []);
   const drawings = await Promise.all(names.map((name) => profileFile(`app-logos/${name}`)));

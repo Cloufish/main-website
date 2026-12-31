@@ -15,11 +15,12 @@ const files = async (path: string) => {
 Deno.test("shows every project of the profile README, in its order", () => {
   const { homelab, apps } = data.profile;
   let from = 0;
-  for (const { repo, text } of [...homelab.projects, ...apps.projects]) {
+  for (const { repo, text, private: hidden } of [...homelab.projects, ...apps.projects]) {
     const at = html.indexOf(`<article`, html.indexOf(`id="${repo.split("/")[1]}"`, from) - 40);
     assert(at > from, `${repo} is missing or out of order`);
     assertStringIncludes(html.slice(at), escape(text));
-    assertStringIncludes(html.slice(at), `href="https://github.com/${repo}"`);
+    if (hidden) assert(!html.includes(`href="https://github.com/${repo}"`), `${repo} is private, but has a link`);
+    else assertStringIncludes(html.slice(at), `href="https://github.com/${repo}"`);
     from = at;
   }
 });
